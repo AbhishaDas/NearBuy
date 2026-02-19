@@ -1,0 +1,12 @@
+<h1>Products</h1>
+
+{% for product in products %}
+    <p>
+        <a href="{% url 'product_detail' product.id %}">
+            {{ product.title }}
+        </a>
+        - {{ product.price }}
+    </p>
+{% empty %}
+    <p>No products available</p>
+{% endfor %}
